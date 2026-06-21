@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="판교테크노밸리와 청라국제업무지구의 토지이용, 교통 접근성, 인구·산업 구조 비교 분석">
+  <title>판교 vs 청라 | 업무지구 비교분석</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="loading" class="loading-screen">
+    <div class="loading-mark">P:C</div>
+    <p>공간 데이터를 불러오는 중입니다</p>
+    <span></span>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="#overview" aria-label="처음으로">
+      <span class="brand-mark">P:C</span>
+      <span>
+        <strong>업무지구 비교분석</strong>
+        <small>Pangyo × Cheongna</small>
+      </span>
+    </a>
+    <nav class="tabs" aria-label="분석 화면">
+      <button class="tab active" data-tab="map">공간 비교</button>
+      <button class="tab" data-tab="access">접근성</button>
+      <button class="tab" data-tab="charts">지표 분석</button>
+    </nav>
+    <div class="data-date">
+      <span class="status-dot"></span>
+      분석 기준 <strong>2026.06</strong>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <aside class="sidebar">
+      <section class="side-intro">
+        <p class="eyebrow">COMPARATIVE URBAN ANALYTICS</p>
+        <h1>연결된 판교,<br><span>정체된 청라</span></h1>
+        <p>물리적 개발 규모보다 노동시장 접근성과 산업 집적의 차이가 업무지구 성과를 가른다는 가설을 검증합니다.</p>
+      </section>
+
+      <section class="score-card">
+        <div class="section-title">
+          <span>핵심 지표</span>
+          <button class="info-button" title="SGIS·건축물·토지 데이터를 대상지 경계와 결합한 결과입니다.">i</button>
+        </div>
+        <div class="score-head">
+          <span>지표</span><strong class="pangyo-text">판교</strong><strong class="cheongna-text">청라</strong>
+        </div>
+        <div id="metric-table" class="metric-table"></div>
+      </section>
+
+      <section class="finding-card">
+        <span class="finding-number">01</span>
+        <div>
+          <strong>고용 집적의 격차</strong>
+          <p id="finding-employment">통계 계산 중</p>
+        </div>
+      </section>
+      <section class="finding-card">
+        <span class="finding-number">02</span>
+        <div>
+          <strong>산업 생태계의 차이</strong>
+          <p id="finding-industry">통계 계산 중</p>
+        </div>
+      </section>
+
+      <p class="source-note">SGIS 2023–2024 · 건축물/토지 2026.06 · 지하철 2026.05</p>
+    </aside>
+
+    <section class="content">
+      <section id="tab-map" class="tab-panel active">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">LAND USE & BUILT FORM</p>
+            <h2>공간 구조 비교</h2>
+            <p>동일한 기준으로 필지와 건축물을 나란히 비교합니다. 객체를 누르면 상세 속성을 확인할 수 있습니다.</p>
+          </div>
+          <div class="layer-control">
+            <label for="layer-select">표현 지표</label>
+            <select id="layer-select">
+              <option value="building">건축물 주용도</option>
+              <option value="far">건축물 용적률</option>
+              <option value="landuse">필지 용도지역</option>
+              <option value="price">개별공시지가</option>
+              <option value="roads">OSM 도로망</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="comparison-grid map-grid">
+          <article class="region-panel pangyo">
+            <div class="region-head">
+              <div><span class="region-code">01</span><h3>판교테크노밸리</h3></div>
+              <p>경기 성남 · 87.9ha</p>
+            </div>
+            <div id="map-pangyo" class="map"></div>
+          </article>
+          <article class="region-panel cheongna">
+            <div class="region-head">
+              <div><span class="region-code">02</span><h3>청라국제업무지구</h3></div>
+              <p>인천 서구 · 35.5ha</p>
+            </div>
+            <div id="map-cheongna" class="map"></div>
+          </article>
+        </div>
+        <div id="map-legend" class="legend"></div>
+      </section>
+
+      <section id="tab-access" class="tab-panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">LABOR MARKET ACCESSIBILITY</p>
+            <h2>철도 등시간권 비교</h2>
+            <p>지도의 원은 업무지구 중심(centroid)에서 도보→지하철 복합 이동으로 도달 가능한 물리적 범위입니다. 역 위의 점은 지하철 네트워크 그래프(다익스트라) 기준 핵심역 출발 t분 내 도달 가능한 역을 나타내며, 이 역들을 잇는 볼록 껍질(Convex Hull)이 철도망의 방향성을 보여줍니다. 하단 수치는 핵심역 출발 기준 노동시장 잠재력입니다. 판교 중심→역 도보 13분, 청라 중심→역 도보 30분.</p>
+          </div>
+          <div class="time-readout"><strong id="time-value">30</strong><span>분</span></div>
+        </div>
+
+        <div class="slider-wrap">
+          <span>5분</span>
+          <input id="time-slider" type="range" min="5" max="60" step="5" value="30">
+          <span>60분</span>
+          <label class="bus-toggle-label">
+            <input type="checkbox" id="bus-toggle" checked>
+            <span>버스 정류소</span>
+          </label>
+        </div>
+
+        <div class="comparison-grid map-grid access-grid">
+          <article class="region-panel pangyo">
+            <div class="region-head">
+              <div><span class="station-icon">P</span><h3>판교테크노밸리</h3></div>
+              <p id="pangyo-stations">도달역 --개 <small style="opacity:.6">(거점역: 판교역)</small></p>
+            </div>
+            <div id="access-pangyo" class="map"></div>
+          </article>
+          <article class="region-panel cheongna">
+            <div class="region-head">
+              <div><span class="station-icon">C</span><h3>청라국제업무지구</h3></div>
+              <p id="cheongna-stations">도달역 --개 <small style="opacity:.6">(거점역: 청라국제도시역)</small></p>
+            </div>
+            <div id="access-cheongna" class="map"></div>
+          </article>
+        </div>
+
+        <div class="access-metrics">
+          <div class="access-row">
+            <span>도달가능 인구<small>확보된 SGIS 시군구 범위 기준</small></span>
+            <div class="bar-pair">
+              <div class="bar-line"><strong class="pangyo-text" id="access-pop-p">--</strong><i id="access-pop-p-bar" class="p-bar"></i></div>
+              <div class="bar-line"><strong class="cheongna-text" id="access-pop-c">--</strong><i id="access-pop-c-bar" class="c-bar"></i></div>
+            </div>
+          </div>
+          <div class="access-row">
+            <span>도달가능 종사자<small>확보된 SGIS 시군구 범위 기준</small></span>
+            <div class="bar-pair">
+              <div class="bar-line"><strong class="pangyo-text" id="access-worker-p">--</strong><i id="access-worker-p-bar" class="p-bar"></i></div>
+              <div class="bar-line"><strong class="cheongna-text" id="access-worker-c">--</strong><i id="access-worker-c-bar" class="c-bar"></i></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-charts" class="tab-panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">EVIDENCE DASHBOARD</p>
+            <h2>세 영역의 정량 비교</h2>
+            <p>토지이용, 노동시장 접근성, 산업구조를 같은 화면에서 읽을 수 있도록 구성했습니다.</p>
+          </div>
+        </div>
+
+        <div class="chart-grid">
+          <article class="chart-card wide">
+            <div class="chart-title">
+              <div><span>01</span><h3>고용·사업체 집적도</h3></div>
+              <p>대상지 면적 1ha당</p>
+            </div>
+            <canvas id="density-chart"></canvas>
+          </article>
+          <article class="chart-card">
+            <div class="chart-title">
+              <div><span>02</span><h3>판교 건축물 용도</h3></div>
+              <p>연면적 기준</p>
+            </div>
+            <canvas id="pangyo-use-chart"></canvas>
+          </article>
+          <article class="chart-card">
+            <div class="chart-title">
+              <div><span>03</span><h3>청라 건축물 용도</h3></div>
+              <p>연면적 기준</p>
+            </div>
+            <canvas id="cheongna-use-chart"></canvas>
+          </article>
+          <article class="chart-card">
+            <div class="chart-title">
+              <div><span>04</span><h3>판교 용도지역</h3></div>
+              <p>필지 면적 기준</p>
+            </div>
+            <canvas id="pangyo-landuse-chart"></canvas>
+          </article>
+          <article class="chart-card">
+            <div class="chart-title">
+              <div><span>05</span><h3>청라 용도지역</h3></div>
+              <p>필지 면적 기준</p>
+            </div>
+            <canvas id="cheongna-landuse-chart"></canvas>
+          </article>
+          <article class="chart-card wide">
+            <div class="chart-title">
+              <div><span>06</span><h3>누적 노동시장 접근성</h3></div>
+              <p>거점역 출발 기준 — 시간별 도달 가능 종사자수</p>
+            </div>
+            <canvas id="access-chart"></canvas>
+          </article>
+          <article class="chart-card wide">
+            <div class="chart-title">
+              <div><span>07</span><h3>산업별 종사자 구성</h3></div>
+              <p>집계구 종사자 비중</p>
+            </div>
+            <canvas id="industry-chart"></canvas>
+          </article>
+          <article class="chart-card">
+            <div class="chart-title">
+              <div><span>08</span><h3>직주비 비교</h3></div>
+              <p>종사자수 ÷ 상주인구</p>
+            </div>
+            <canvas id="ratio-chart"></canvas>
+          </article>
+          <article class="chart-card">
+            <div class="chart-title">
+              <div><span>09</span><h3>버스정류소 밀도</h3></div>
+              <p>대상지 경계 내 정류소수·밀도</p>
+            </div>
+            <canvas id="bus-chart"></canvas>
+          </article>
+          <article class="chart-card">
+            <div class="chart-title">
+              <div><span>10</span><h3>OSM 도로망 밀도</h3></div>
+              <p>OpenStreetMap 기반 경계 내 도로연장</p>
+            </div>
+            <canvas id="road-chart"></canvas>
+          </article>
+        </div>
+
+        <section class="conclusion">
+          <p class="eyebrow">SYNTHESIS</p>
+          <h2>업무지구의 성과를 가르는 세 가지 조건</h2>
+          <div class="conclusion-grid">
+            <div><span>01</span><strong>광역 접근성</strong><p>핵심역이 더 큰 노동시장과 빠르게 연결되어야 한다.</p></div>
+            <div><span>02</span><strong>고용의 실제 집적</strong><p>높은 개발밀도가 아니라 실제 종사자와 기업의 집적이 중요하다.</p></div>
+            <div><span>03</span><strong>전문화된 생태계</strong><p>정보통신·전문과학기술 기업의 연쇄적 집적이 경쟁력을 강화한다.</p></div>
+          </div>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Turf.js/6.5.0/turf.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

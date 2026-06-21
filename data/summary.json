@@ -1,0 +1,255 @@
+{
+  "pangyo": {
+    "meta": {
+      "region": "pangyo",
+      "label": "판교테크노밸리",
+      "area_ha": 87.87,
+      "core_station": "신분당선 판교역",
+      "node_id": 824,
+      "data_date": "2026-06",
+      "coverage_note": "구역 통계는 확보된 SGIS 시군구 범위와 대상지 경계를 결합한 추정치"
+    },
+    "building": {
+      "total_count": 94,
+      "all_count": 107,
+      "use_pct": {
+        "교육연구시설": 30.9,
+        "근린생활시설": 0.0,
+        "기타": 3.8,
+        "업무시설": 64.5,
+        "주거시설": 0.8
+      },
+      "avg_far": 277.9,
+      "avg_bcr": 42.0,
+      "undeveloped_pct": 0.0
+    },
+    "land": {
+      "parcel_count": 180,
+      "landuse_pct": {
+        "미분류": 41.5,
+        "자연녹지지역": 0.8,
+        "준주거지역": 57.7
+      },
+      "avg_land_price": 3347421
+    },
+    "socio": {
+      "workers": 65941,
+      "workers_per_ha": 750.5,
+      "businesses": 1917,
+      "businesses_per_ha": 21.8,
+      "residents": 1007,
+      "job_housing_ratio": 65.48,
+      "industry": {
+        "정보통신": 44.4,
+        "전문과학기술": 21.2,
+        "금융보험": 1.0,
+        "제조": 4.8,
+        "기타": 28.6
+      }
+    },
+    "transport": {
+      "isochrone": [
+        {
+          "minutes": 5,
+          "pop": 124034,
+          "workers": 158510,
+          "stations": 2
+        },
+        {
+          "minutes": 10,
+          "pop": 357647,
+          "workers": 303017,
+          "stations": 7
+        },
+        {
+          "minutes": 15,
+          "pop": 404191,
+          "workers": 341077,
+          "stations": 17
+        },
+        {
+          "minutes": 20,
+          "pop": 440127,
+          "workers": 354475,
+          "stations": 26
+        },
+        {
+          "minutes": 25,
+          "pop": 447573,
+          "workers": 360461,
+          "stations": 51
+        },
+        {
+          "minutes": 30,
+          "pop": 447573,
+          "workers": 360461,
+          "stations": 86
+        },
+        {
+          "minutes": 35,
+          "pop": 447573,
+          "workers": 360461,
+          "stations": 125
+        },
+        {
+          "minutes": 40,
+          "pop": 447573,
+          "workers": 360461,
+          "stations": 170
+        },
+        {
+          "minutes": 45,
+          "pop": 447573,
+          "workers": 360461,
+          "stations": 241
+        },
+        {
+          "minutes": 50,
+          "pop": 447573,
+          "workers": 360461,
+          "stations": 336
+        },
+        {
+          "minutes": 55,
+          "pop": 447573,
+          "workers": 360461,
+          "stations": 393
+        },
+        {
+          "minutes": 60,
+          "pop": 447573,
+          "workers": 360461,
+          "stations": 454
+        }
+      ],
+      "road_density_km_per_ha": 0.34,
+      "road_total_km": 29.92
+    }
+  },
+  "cheongna": {
+    "meta": {
+      "region": "cheongna",
+      "label": "청라국제업무지구",
+      "area_ha": 35.45,
+      "core_station": "공항철도 청라국제도시역",
+      "node_id": 313,
+      "data_date": "2026-06",
+      "coverage_note": "구역 통계는 확보된 SGIS 시군구 범위와 대상지 경계를 결합한 추정치"
+    },
+    "building": {
+      "total_count": 32,
+      "all_count": 35,
+      "use_pct": {
+        "근린생활시설": 10.1,
+        "기타": 9.6,
+        "업무시설": 80.3
+      },
+      "avg_far": 680.3,
+      "avg_bcr": 53.3,
+      "undeveloped_pct": 0.0
+    },
+    "land": {
+      "parcel_count": 74,
+      "landuse_pct": {
+        "가축사육제한구역": 0.0,
+        "미분류": 11.9,
+        "제3종일반주거지역": 0.0,
+        "중심상업지역": 88.1
+      },
+      "avg_land_price": 3168532
+    },
+    "socio": {
+      "workers": 993,
+      "workers_per_ha": 28.0,
+      "businesses": 324,
+      "businesses_per_ha": 9.1,
+      "residents": 1536,
+      "job_housing_ratio": 0.65,
+      "industry": {
+        "정보통신": 3.5,
+        "전문과학기술": 3.6,
+        "금융보험": 0.7,
+        "제조": 2.0,
+        "기타": 90.2
+      }
+    },
+    "transport": {
+      "isochrone": [
+        {
+          "minutes": 5,
+          "pop": 31342,
+          "workers": 10621,
+          "stations": 2
+        },
+        {
+          "minutes": 10,
+          "pop": 91743,
+          "workers": 36222,
+          "stations": 3
+        },
+        {
+          "minutes": 15,
+          "pop": 253458,
+          "workers": 78801,
+          "stations": 7
+        },
+        {
+          "minutes": 20,
+          "pop": 547277,
+          "workers": 174786,
+          "stations": 17
+        },
+        {
+          "minutes": 25,
+          "pop": 577343,
+          "workers": 191701,
+          "stations": 31
+        },
+        {
+          "minutes": 30,
+          "pop": 631590,
+          "workers": 235454,
+          "stations": 50
+        },
+        {
+          "minutes": 35,
+          "pop": 632179,
+          "workers": 235906,
+          "stations": 65
+        },
+        {
+          "minutes": 40,
+          "pop": 632901,
+          "workers": 237710,
+          "stations": 88
+        },
+        {
+          "minutes": 45,
+          "pop": 633629,
+          "workers": 238773,
+          "stations": 130
+        },
+        {
+          "minutes": 50,
+          "pop": 633629,
+          "workers": 238773,
+          "stations": 194
+        },
+        {
+          "minutes": 55,
+          "pop": 633629,
+          "workers": 238773,
+          "stations": 247
+        },
+        {
+          "minutes": 60,
+          "pop": 633629,
+          "workers": 238773,
+          "stations": 304
+        }
+      ],
+      "road_density_km_per_ha": 0.081,
+      "road_total_km": 2.88
+    }
+  }
+}

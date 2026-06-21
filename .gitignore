@@ -1,0 +1,20 @@
+# 원본 데이터 — 용량 크고 개인 다운로드 파일
+raw_data/
+
+# 수업 제공 지하철 네트워크 (배포 불가)
+subway_network/
+
+# 보고서 바이너리 / Office 임시 파일
+*.docx
+~$*
+
+# 시험 문제지
+final_exam.html
+
+# Python 캐시
+__pycache__/
+*.pyc
+*.pyo
+
+# 로컬 서버 로그
+*.log
